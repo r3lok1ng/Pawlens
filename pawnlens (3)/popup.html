@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PawnLens</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="head">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="6" y1="4" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F9E7BD" />
+              <stop offset="0.55" stop-color="#E1BC77" />
+              <stop offset="1" stop-color="#BF9247" />
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="14.4" fill="url(#g)" opacity="0.09" />
+          <circle cx="16" cy="16" r="14.4" stroke="url(#g)" stroke-width="1.2" opacity="0.55" />
+          <circle cx="16" cy="11.4" r="3.1" fill="url(#g)" />
+          <path d="M12.7 21.6c0-3.6 1.3-5.6 3.3-5.6s3.3 2 3.3 5.6z" fill="url(#g)" />
+          <rect x="10.7" y="22.2" width="10.6" height="2.5" rx="1.25" fill="url(#g)" />
+        </svg>
+        <div class="brand">
+          <span class="name">PawnLens</span>
+          <span class="sub">Stockfish 10 · WebAssembly</span>
+        </div>
+        <span class="chip" id="version">v1.0.0</span>
+      </header>
+
+      <section class="card hero">
+        <div class="row">
+          <div class="row-text">
+            <span class="row-title">Анализ на Lichess</span>
+            <span class="row-hint">Панель и стрелка на страницах партий</span>
+          </div>
+          <button class="switch" id="enabled" role="switch" aria-checked="true" aria-label="Анализ на Lichess"></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <div class="row-text">
+            <span class="row-title">Глубина поиска</span>
+            <span class="row-hint" id="depthHint">около 1–2 с на позицию</span>
+          </div>
+          <div class="seg" id="depth">
+            <button data-depth="12">12</button>
+            <button data-depth="15">15</button>
+            <button data-depth="18">18</button>
+            <button data-depth="20">20</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Автоанализ</span><span class="row-hint">Считать каждую новую позицию</span></div>
+          <button class="switch" id="autoAnalyze" role="switch" aria-checked="true" aria-label="Автоанализ"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Плавающая панель</span><span class="row-hint">Карточка поверх страницы</span></div>
+          <button class="switch" id="showPanel" role="switch" aria-checked="true" aria-label="Плавающая панель"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Подсветка хода</span><span class="row-hint">Фигура и клетка, куда идти</span></div>
+          <button class="switch" id="showSquareHints" role="switch" aria-checked="true" aria-label="Подсветка хода"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Оценка</span><span class="row-hint">Точка отсчёта для цифры</span></div>
+          <div class="seg" id="scoreFormat">
+            <button data-score="side">От хода</button>
+            <button data-score="white">От белых</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card info">
+        <div class="info-item">
+          <span class="info-label">Движок</span>
+          <span class="info-value" id="engineLine">Stockfish 10 · WASM · 1 поток</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Приватность</span>
+          <span class="info-value">полностью локально</span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <a class="link" href="https://lichess.org/analysis" target="_blank" rel="noreferrer noopener">Открыть анализ на Lichess</a>
+        <button class="ghost" id="resetCache">Сбросить кэш</button>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
